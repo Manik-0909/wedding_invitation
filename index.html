@@ -407,46 +407,56 @@
       </div>
     </section>
 
-    <!-- PRE-WEDDING GALLERY (ARCHED CAROUSEL) -->
+    <!-- ENGAGEMENT GALLERY (ARCHED CAROUSEL) -->
     <section class="scene-section" id="scene-gallery" data-scene="gallery">
       <div class="editorial-wrap">
         <div class="section-meta">
           <span class="section-index">05</span>
           <span class="section-rule"></span>
-          <span class="section-kicker" data-i18n="sec05">Pre-Wedding Portraits</span>
+          <span class="section-kicker" data-i18n="sec05">Engagement Memories</span>
         </div>
         <div class="gallery-header">
           <h2 class="gallery-title" data-i18n="galleryTitle">Captured in Gold</h2>
-          <p class="gallery-sub" data-i18n="gallerySub">Drag to glide through the portrait frames — curated placeholders ready for your photographs.</p>
+          <p class="gallery-sub" data-i18n="gallerySub">Our favourite moments from the engagement ceremony — tap any portrait to view full screen.</p>
         </div>
       </div>
 
-      <div class="gallery-track-wrap" id="gallery-carousel" aria-label="Pre-wedding portrait gallery">
+      <div class="gallery-track-wrap" id="gallery-carousel" aria-label="Engagement portrait gallery">
         <div class="gallery-track">
-          <figure class="arch-frame">
-            <span class="arch-frame-num">I</span>
-            <figcaption class="arch-frame-label">The First Glance</figcaption>
-            <span class="arch-frame-hint">Portrait · 3:4</span>
+          <figure class="arch-frame" data-index="0" role="button" tabindex="0" aria-label="View portrait 1: The Engagement">
+            <img class="arch-frame-img" src="./gallery/photo-2.jpg" alt="Manik and Shweta holding a bouquet of roses at their engagement" style="object-position: 48% 12%;" loading="lazy" decoding="async" draggable="false" />
+            <figcaption class="arch-frame-meta">
+              <span class="arch-frame-num">I</span>
+              <span class="arch-frame-label">The Engagement</span>
+            </figcaption>
           </figure>
-          <figure class="arch-frame">
-            <span class="arch-frame-num">II</span>
-            <figcaption class="arch-frame-label">Golden Hour</figcaption>
-            <span class="arch-frame-hint">Portrait · 3:4</span>
+          <figure class="arch-frame" data-index="1" role="button" tabindex="0" aria-label="View portrait 2: The First Glance">
+            <img class="arch-frame-img" src="./gallery/photo-3.jpg" alt="Manik and Shweta smiling at each other" style="object-position: 50% 20%;" loading="lazy" decoding="async" draggable="false" />
+            <figcaption class="arch-frame-meta">
+              <span class="arch-frame-num">II</span>
+              <span class="arch-frame-label">The First Glance</span>
+            </figcaption>
           </figure>
-          <figure class="arch-frame">
-            <span class="arch-frame-num">III</span>
-            <figcaption class="arch-frame-label">Palace Courtyard</figcaption>
-            <span class="arch-frame-hint">Portrait · 3:4</span>
+          <figure class="arch-frame is-hero" data-index="2" role="button" tabindex="0" aria-label="View portrait 3: Forever Begins">
+            <img class="arch-frame-img" src="./gallery/photo-5.jpg" alt="Close-up of Manik and Shweta showing the engagement ring and mehndi" style="object-position: 46% 18%;" loading="lazy" decoding="async" draggable="false" />
+            <figcaption class="arch-frame-meta">
+              <span class="arch-frame-num">III</span>
+              <span class="arch-frame-label">Forever Begins</span>
+            </figcaption>
           </figure>
-          <figure class="arch-frame">
-            <span class="arch-frame-num">IV</span>
-            <figcaption class="arch-frame-label">Evening Silhouettes</figcaption>
-            <span class="arch-frame-hint">Portrait · 3:4</span>
+          <figure class="arch-frame" data-index="3" role="button" tabindex="0" aria-label="View portrait 4: A Quiet Promise">
+            <img class="arch-frame-img" src="./gallery/photo-4.jpg" alt="Manik holding Shweta close in a romantic pose" style="object-position: 44% 12%;" loading="lazy" decoding="async" draggable="false" />
+            <figcaption class="arch-frame-meta">
+              <span class="arch-frame-num">IV</span>
+              <span class="arch-frame-label">A Quiet Promise</span>
+            </figcaption>
           </figure>
-          <figure class="arch-frame">
-            <span class="arch-frame-num">V</span>
-            <figcaption class="arch-frame-label">Forever Begins</figcaption>
-            <span class="arch-frame-hint">Portrait · 3:4</span>
+          <figure class="arch-frame" data-index="4" role="button" tabindex="0" aria-label="View portrait 5: Royal Elegance">
+            <img class="arch-frame-img is-tight-crop" src="./gallery/photo-1.jpg" alt="Manik and Shweta standing together at the engagement venue" style="object-position: 36% 16%;" loading="lazy" decoding="async" draggable="false" />
+            <figcaption class="arch-frame-meta">
+              <span class="arch-frame-num">V</span>
+              <span class="arch-frame-label">Royal Elegance</span>
+            </figcaption>
           </figure>
         </div>
       </div>
@@ -895,6 +905,17 @@
       </div>
     </section>
   </main>
+
+  <!-- Engagement Photo Lightbox -->
+  <div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Engagement portrait viewer" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close photo">&times;</button>
+    <button type="button" class="lightbox-nav is-prev" id="lightbox-prev" aria-label="Previous photo">&#8249;</button>
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+      <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav is-next" id="lightbox-next" aria-label="Next photo">&#8250;</button>
+  </div>
 
   <!-- Minimalist Gold Toast Notification -->
   <div class="royal-toast" id="royal-toast" role="status" aria-live="polite"></div>

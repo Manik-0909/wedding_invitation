@@ -105,7 +105,7 @@ export const TRANSLATIONS: Record<Lang, Record<string, string>> = {
     sec02: 'The Royal Invitation',
     sec03: 'The Union',
     sec04: 'Golden Moments',
-    sec05: 'Pre-Wedding Portraits',
+    sec05: 'Engagement Memories',
     sec06: 'The Auspicious Hour',
     sec07: 'R.S.V.P. & Wishes',
     ancestorsLine:
@@ -136,7 +136,7 @@ export const TRANSLATIONS: Record<Lang, Record<string, string>> = {
     openMaps: 'Open in Maps',
     galleryTitle: 'Captured in Gold',
     gallerySub:
-      'Drag to glide through the portrait frames — curated placeholders ready for your photographs.',
+      'Our favourite moments from the engagement ceremony — tap any portrait to view full screen.',
     countdownTitle: 'Counting Down to Forever',
     days: 'DAYS',
     hrs: 'HRS',
@@ -166,7 +166,7 @@ export const TRANSLATIONS: Record<Lang, Record<string, string>> = {
     sec02: 'शाही निमन्त्रण',
     sec03: 'शुभ परिणय',
     sec04: 'मांगलिक कार्यक्रम',
-    sec05: 'प्री-वेडिंग झलकियाँ',
+    sec05: 'सगाई की झलकियाँ',
     sec06: 'शुभ मुहूर्त',
     sec07: 'दर्शनाभिलाषी',
     ancestorsLine:
@@ -196,7 +196,7 @@ export const TRANSLATIONS: Record<Lang, Record<string, string>> = {
     addCal: 'कैलेंडर में जोड़ें',
     openMaps: 'मैप में देखें',
     galleryTitle: 'स्वर्णिम स्मृतियाँ',
-    gallerySub: 'चित्रों को देखने के लिए स्लाइड करें — आपके प्री-वेडिंग फ़ोटो के लिए तैयार।',
+    gallerySub: 'हमारी सगाई के सुनहरे पल — बड़ा देखने के लिए किसी भी चित्र पर टैप करें।',
     countdownTitle: 'शुभ घड़ी की प्रतीक्षा',
     days: 'दिन',
     hrs: 'घंटे',

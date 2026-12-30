@@ -17,6 +17,9 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# Raw DSLR originals (optimized web copies live in public/gallery/)
+public/DSC_*.JPG
+
 # Editor / OS files
 .vscode/
 .idea/

@@ -86,11 +86,14 @@ export function initGalleryCarousel(): void {
   if (!wrap) return;
 
   let isDown = false;
+  let hasDragged = false;
   let startX = 0;
   let scrollLeft = 0;
 
   wrap.addEventListener('mousedown', (e) => {
+    if (wrap.scrollWidth <= wrap.clientWidth) return;
     isDown = true;
+    hasDragged = false;
     wrap.classList.add('is-dragging');
     startX = e.pageX - wrap.offsetLeft;
     scrollLeft = wrap.scrollLeft;
@@ -103,11 +106,15 @@ export function initGalleryCarousel(): void {
 
   wrap.addEventListener('mousemove', (e) => {
     if (!isDown) return;
-    e.preventDefault();
     const x = e.pageX - wrap.offsetLeft;
-    const walk = (x - startX) * 1.4;
-    wrap.scrollLeft = scrollLeft - walk;
+    const delta = x - startX;
+    if (Math.abs(delta) > 6) hasDragged = true;
+    if (!hasDragged) return;
+    e.preventDefault();
+    wrap.scrollLeft = scrollLeft - delta * 1.4;
   });
+
+  const frames = wrap.querySelectorAll<HTMLElement>('.arch-frame');
 
   // Sync mobile pagination dots as user swipes horizontally + allow clicking dots to jump
   const dots = document.querySelectorAll<HTMLElement>('#gallery-dots .gallery-dot');
@@ -123,7 +130,6 @@ export function initGalleryCarousel(): void {
       { passive: true }
     );
 
-    const frames = wrap.querySelectorAll<HTMLElement>('.arch-frame');
     dots.forEach((dot, i) => {
       dot.addEventListener('click', () => {
         const frame = frames[i];
@@ -133,6 +139,80 @@ export function initGalleryCarousel(): void {
       });
     });
   }
+
+  // Full-screen Lightbox Viewer on tap/click
+  const lightbox = document.getElementById('gallery-lightbox');
+  const lbImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const lbCaption = document.getElementById('lightbox-caption');
+  const lbClose = document.getElementById('lightbox-close');
+  const lbPrev = document.getElementById('lightbox-prev');
+  const lbNext = document.getElementById('lightbox-next');
+
+  if (!lightbox || !lbImg || !lbCaption || frames.length === 0) return;
+
+  const slides = Array.from(frames).map((frame) => {
+    const img = frame.querySelector('img');
+    const num = frame.querySelector('.arch-frame-num')?.textContent?.trim() ?? '';
+    const label = frame.querySelector('.arch-frame-label')?.textContent?.trim() ?? '';
+    return {
+      src: img?.getAttribute('src') ?? '',
+      alt: img?.getAttribute('alt') ?? label,
+      caption: num ? `${num} · ${label}` : label
+    };
+  });
+
+  let activeIndex = 0;
+
+  const renderSlide = (index: number) => {
+    activeIndex = (index + slides.length) % slides.length;
+    const slide = slides[activeIndex];
+    lbImg.src = slide.src;
+    lbImg.alt = slide.alt;
+    lbCaption.textContent = slide.caption;
+  };
+
+  const openLightbox = (index: number) => {
+    renderSlide(index);
+    lightbox.hidden = false;
+    requestAnimationFrame(() => lightbox.classList.add('is-open'));
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeLightbox = () => {
+    lightbox.classList.remove('is-open');
+    document.body.style.overflow = '';
+    window.setTimeout(() => {
+      if (!lightbox.classList.contains('is-open')) lightbox.hidden = true;
+    }, 320);
+  };
+
+  frames.forEach((frame, i) => {
+    frame.addEventListener('click', () => {
+      if (hasDragged) return;
+      openLightbox(i);
+    });
+    frame.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(i);
+      }
+    });
+  });
+
+  lbClose?.addEventListener('click', closeLightbox);
+  lbPrev?.addEventListener('click', () => renderSlide(activeIndex - 1));
+  lbNext?.addEventListener('click', () => renderSlide(activeIndex + 1));
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('is-open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') renderSlide(activeIndex - 1);
+    if (e.key === 'ArrowRight') renderSlide(activeIndex + 1);
+  });
 }
 
 /**
