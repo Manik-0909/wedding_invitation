@@ -1,0 +1,40 @@
+:root {
+  /* Brand Colour Tokens — Modern Royalty */
+  --bg-oxblood: #1a0508;
+  --bg-void: #0d0204;
+  --bg-maroon: #4a0d1a;
+  --bg-maroon-glass: rgba(38, 7, 14, 0.54);
+  --gold-antique: #c9a24b;
+  --gold-champagne: #f3dfa2;
+  --gold-muted: rgba(201, 162, 75, 0.35);
+  --gold-hairline: rgba(201, 162, 75, 0.24);
+  --ivory: #f6efe2;
+  --ivory-soft: rgba(246, 239, 226, 0.78);
+  --ivory-muted: rgba(246, 239, 226, 0.52);
+  --emerald: #0f3d33;
+  --emerald-glow: rgba(15, 61, 51, 0.55);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hindi: 'Tiro Devanagari Hindi', 'Noto Serif Devanagari', serif;
+
+  /* Type Scale */
+  --text-micro: clamp(0.62rem, 0.72vw, 0.72rem);
+  --text-label: clamp(0.68rem, 0.8vw, 0.78rem);
+  --text-body: clamp(0.92rem, 1.05vw, 1.04rem);
+  --text-lead: clamp(1.18rem, 2vw, 1.65rem);
+  --text-shloka: clamp(1.12rem, 2.1vw, 1.72rem);
+  --text-heading: clamp(2.1rem, 4.8vw, 4.4rem);
+  --text-numeral: clamp(4.2rem, 10vw, 8.8rem);
+  --text-hero-name: clamp(3.6rem, 13.5vw, 13rem);
+
+  /* Spacing & Layout */
+  --container-max: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --hairline: 1px solid var(--gold-hairline);
+
+  /* Motion */
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-royal: cubic-bezier(0.42, 0, 0.14, 1);
+}

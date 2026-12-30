@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#1a0508"/>
+  <path d="M32 7 C29 14, 15 18, 15 32 L15 54 L49 54 L49 32 C49 18, 35 14, 32 7 Z" fill="none" stroke="#c9a24b" stroke-width="1.6"/>
+  <path d="M32 11 C29.6 16.5, 19 20, 19 32 L19 50 L45 50 L45 32 C45 20, 34.4 16.5, 32 11 Z" fill="none" stroke="#c9a24b" stroke-opacity="0.45" stroke-width="0.9"/>
+  <text x="32" y="39" text-anchor="middle" fill="#f3dfa2" font-family="Georgia, serif" font-size="13" letter-spacing="1.5">M✦S</text>
+</svg>
